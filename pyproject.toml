@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-remote-files"
+version = "0.1.0"
+description = "MCP server for cross-device file access with Claude Code"
+requires-python = ">=3.9"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "starlette",
+    "uvicorn",
+    "httpx",
+]
+
+[project.scripts]
+claude-remote-files = "claude_remote_files.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
